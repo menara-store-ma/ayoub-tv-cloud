@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayoub TV Cloud — لوحة الإدارة السحابية</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: #0c101b; color: #f1f5f9; line-height: 1.7; padding: 24px 16px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card { background: #161d2f; border: 1px solid #26314d; border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+    h1, h2 { margin-top: 0; color: #fff; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    .ok { background: #064e3b; color: #6ee7b7; }
+    .stop { background: #7f1d1d; color: #fca5a5; }
+    .btn { display: inline-block; background: #e11d48; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 12px; font-weight: 700; margin: 6px 8px 6px 0; }
+    .btn.alt { background: #2563eb; }
+    code, pre { background: #0b0f19; border: 1px solid #232d45; border-radius: 10px; padding: 2px 8px; direction: ltr; display: inline-block; color: #93c5fd; }
+    pre { display: block; padding: 14px; overflow-x: auto; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .stat { background: #101626; padding: 14px; border-radius: 12px; border: 1px solid #1e293b; }
+    .label { font-size: 13px; color: #94a3b8; }
+    .val { font-size: 20px; font-weight: 800; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>لوحة السحابة لتطبيق Ayoub TV</h1>
+      <p>إدارة فورية للتحديثات عن بُعد (OTA)، إيقاف جميع النسخ القديمة، وتوزيع أحدث إصدار APK تلقائياً.</p>
+      <div id="statusBadge" class="badge ok">جارٍ قراءة الحالة السحابية...</div>
+      <div style="margin-top:16px">
+        <a id="apkBtn" class="btn" href="https://github.com/menara-store-ma/ayoub-tv-cloud/releases/latest/download/Ayoub_TV.apk">تحميل أحدث نسخة APK (v2.4.0)</a>
+        <a class="btn alt" href="https://github.com/menara-store-ma/ayoub-tv-cloud/edit/main/docs/app-config.json" target="_blank">تعديل الإعدادات وإيقاف النسخ القديمة</a>
+      </div>
+    </div>
+
+    <div class="card grid">
+      <div class="stat"><div class="label">أحدث نسخة مدعومة</div><div class="val" id="latestVer">--</div></div>
+      <div class="stat"><div class="label">الحد الأدنى للإصدار (لإيقاف القديم)</div><div class="val" id="minVer">--</div></div>
+      <div class="stat"><div class="label">إصدار الكتالوج السحابي</div><div class="val" id="catVer">--</div></div>
+    </div>
+
+    <div class="card">
+      <h2>كيف تتحكم في التطبيق فوراً بدون تحميل نسخة جديدة؟</h2>
+      <ul>
+        <li><strong>تحديث الأفلام والروابط تلقائياً:</strong> عدّل الملف <code>docs/catalog_ota.json</code> أو <code>docs/ayouba_movies.json</code> ثم غيّر قيمة <code>catalog_version</code> في <code>docs/app-config.json</code>، وسيتحدّث التطبيق عند جميع المستخدمين تلقائياً في الخلفية.</li>
+        <li><strong>إيقاف جميع النسخ القديمة عند إصدار تحديث:</strong> ارفع قيمة <code>min_supported_version_code</code> (مثلاً من <code>6</code> إلى <code>7</code>) في <code>docs/app-config.json</code>، وسيتم حظر تشغيل كل النسخ الأقدم فوراً مع ظهور زر تحميل التحديث الجديد.</li>
+        <li><strong>إيقاف التطبيق مؤقتاً بالكامل:</strong> غيّر <code>"locked": true</code> في <code>docs/app-config.json</code>.</li>
+      </ul>
+      <p>روابط البيانات المباشرة: <a href="./app-config.json" style="color:#60a5fa">app-config.json</a> · <a href="./catalog_ota.json" style="color:#60a5fa">catalog_ota.json</a> · <a href="./ayouba_movies.json" style="color:#60a5fa">ayouba_movies.json</a> · <a href="./ayouba_series.json" style="color:#60a5fa">ayouba_series.json</a></p>
+    </div>
+  </div>
+  <script>
+    fetch('./app-config.json?t=' + Date.now()).then(r => r.json()).then(c => {
+      document.getElementById('latestVer').textContent = (c.latest_version_name || '') + ' (Code ' + c.latest_version_code + ')';
+      document.getElementById('minVer').textContent = 'VersionCode ' + c.min_supported_version_code;
+      document.getElementById('catVer').textContent = c.catalog_version || '--';
+      if (c.update_url) document.getElementById('apkBtn').href = c.update_url;
+      const b = document.getElementById('statusBadge');
+      if (c.locked) { b.className = 'badge stop'; b.textContent = 'التطبيق متوقف عن بُعد (locked: true)'; }
+      else { b.className = 'badge ok'; b.textContent = 'التطبيق يعمل بشكل طبيعي (Active)'; }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

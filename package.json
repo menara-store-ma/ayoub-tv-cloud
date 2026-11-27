@@ -1,0 +1,25 @@
+{
+  "name": "drama-live-engine",
+  "version": "13.0.3",
+  "description": "Drama Live Full Clone Engine: Decompiled Source, Live API Client, M3U Exporter & Web Player",
+  "type": "module",
+  "scripts": {
+    "start": "node web-app/server.mjs",
+    "topics": "node api-tools/drama-api.mjs topics",
+    "channels": "node api-tools/drama-api.mjs channels",
+    "stream": "node api-tools/drama-api.mjs stream",
+    "matches": "node api-tools/drama-api.mjs matches",
+    "search": "node api-tools/drama-api.mjs search",
+    "m3u": "node api-tools/drama-api.mjs m3u",
+    "dump": "node api-tools/drama-api.mjs dump"
+  },
+  "keywords": [
+    "drama-live",
+    "iptv",
+    "streaming",
+    "hls",
+    "reverse-engineering"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "ISC"
+}
