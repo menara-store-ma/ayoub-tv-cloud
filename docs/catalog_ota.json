@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.27.1",
+  "version": "2026.11.27.2",
   "removed_ids": [
     "Laroza/da2c60f60",
     "Laroza/5ab506d7a",
@@ -14,5 +14,6 @@
   "poster_overrides": {},
   "stream_overrides": {},
   "extra_movies": [],
-  "extra_series": []
+  "extra_series": [],
+  "daily_movie": null
 }
